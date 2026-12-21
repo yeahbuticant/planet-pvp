@@ -1,0 +1,149 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
+plugins {
+    id 'java'
+}
+
+group = 'planetpvp'
+version = '0.7.0'
+
+def local = new Properties()
+if (file('local.properties').isFile()) {
+    file('local.properties').withInputStream { local.load(it) }
+}
+def gameJar = file(providers.gradleProperty('mindustryJar')
+    .orElse(providers.environmentVariable('MINDUSTRY_JAR'))
+    .getOrElse(local.getProperty('mindustryJar', 'libs/desktop.jar')))
+
+sourceSets {
+    smoke
+    maps
+}
+
+dependencies {
+    compileOnly files(gameJar)
+    smokeImplementation files(gameJar)
+    mapsImplementation files(gameJar)
+    mapsImplementation files(sourceSets.main.output.classesDirs)
+}
+
+tasks.register('transportTest', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.classes
+    classpath = sourceSets.maps.runtimeClasspath + sourceSets.main.output
+    mainClass = 'planetpvp.net.TransportTest'
+}
+
+tasks.register('economyTest', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.classes
+    classpath = sourceSets.maps.runtimeClasspath + sourceSets.main.output
+    mainClass = 'planetpvp.host.EconomyTest'
+    args layout.buildDirectory.get().asFile
+}
+
+tasks.register('factionTest', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.classes
+    maxHeapSize = '1500m'
+    classpath = sourceSets.maps.runtimeClasspath + sourceSets.main.output
+    mainClass = 'planetpvp.host.FactionTest'
+    args layout.buildDirectory.get().asFile
+}
+
+tasks.register('campaignTest', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.classes
+    classpath = sourceSets.maps.runtimeClasspath + sourceSets.main.output
+    mainClass = 'planetpvp.host.CampaignTest'
+    args layout.buildDirectory.get().asFile
+}
+
+tasks.register('preparePlanets', JavaExec) {
+    group = 'build'
+    description = 'Generate, reload and inspect the packaged campaign sector templates.'
+    dependsOn tasks.compileJava
+    classpath = sourceSets.maps.runtimeClasspath
+    mainClass = 'planetpvp.host.PlanetBaker'
+    args layout.buildDirectory.dir('baker').get().asFile, file('src/main/resources/ppvp'),
+        providers.gradleProperty('bakers').getOrElse('4')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+    doFirst {
+        if (!gameJar.isFile()) {
+            throw new GradleException("Missing Mindustry desktop.jar. Set -PmindustryJar=/path/to/desktop.jar")
+        }
+    }
+}
+
+processResources {
+    def modVersion = project.version
+    filteringCharset = 'UTF-8'
+    inputs.property 'version', modVersion
+    filesMatching('mod.hjson') { expand(version: modVersion) }
+}
+
+jar {
+    archiveFileName = 'planet-pvp.jar'
+}
+
+def smokeProfile = layout.buildDirectory.dir('smoke')
+tasks.register('prepareSmoke', Copy) {
+    from tasks.jar
+    into smokeProfile.map { it.dir('mods') }
+}
+
+tasks.register('smokeTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the menu flow in a separate Mindustry profile (requires desktop OpenGL).'
+    dependsOn 'prepareSmoke'
+    classpath = sourceSets.smoke.runtimeClasspath
+    mainClass = 'MenuSmokeTest'
+    def profile = smokeProfile.get().asFile
+    workingDir profile
+    systemProperty 'mindustry.data.dir', profile.absolutePath
+    systemProperty 'nodiscord', 'true'
+    timeout = java.time.Duration.ofSeconds(90)
+}
+
+tasks.register('parallelTest', JavaExec) {
+    group = 'verification'
+    description = 'Run two clients and a dedicated host using isolated local test data.'
+    dependsOn tasks.jar, tasks.mapsClasses
+    classpath = sourceSets.smoke.runtimeClasspath
+    systemProperty 'fixtureClasspath', (sourceSets.maps.runtimeClasspath + sourceSets.main.output).asPath
+    mainClass = 'ParallelSmokeTest'
+    args layout.buildDirectory.get().asFile, tasks.jar.archiveFile.get().asFile, gameJar
+    systemProperty 'opposing', providers.gradleProperty('opposing').getOrElse('false')
+    systemProperty 'four', providers.gradleProperty('four').getOrElse('false')
+    systemProperty 'tcpOnly', providers.gradleProperty('tcpOnly').getOrElse('false')
+    systemProperty 'testPort', providers.gradleProperty('testPort').getOrElse('16780')
+}
+
+tasks.register('installMod') {
+    group = 'distribution'
+    description = 'Copy the desktop mod to the Mindustry mods folder.'
+    dependsOn tasks.jar
+    def mod = tasks.jar.archiveFile
+    def modsDir = providers.gradleProperty('modsDir').orElse(
+        providers.environmentVariable('APPDATA').map { it + '/Mindustry/mods' }
+    ).map { new File(it) }
+    doLast {
+        def jarFile = mod.get().asFile
+        def target = modsDir.get().toPath().resolve(jarFile.name)
+        Files.createDirectories(target.parent)
+        // A running desktop host may still have this JAR open. Never truncate it in place.
+        def staged = Files.createTempFile(target.parent, '.planet-pvp-', '.tmp')
+        try {
+            Files.copy(jarFile.toPath(), staged, StandardCopyOption.REPLACE_EXISTING)
+            Files.move(staged, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            Files.deleteIfExists(staged)
+        }
+        logger.lifecycle("Installed ${target}")
+    }
+}

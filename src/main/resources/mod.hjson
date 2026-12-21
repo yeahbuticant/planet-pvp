@@ -1,0 +1,8 @@
+name: planet-pvp
+displayName: 行星 PvP
+main: planetpvp.PlanetPvpMod
+version: "${version}"
+minGameVersion: "160.8"
+java: true
+hidden: true
+description: 从战役模式主持或加入行星 PvP，按阵营研究科技、切换基地、发射核心争夺区块，并用发射台跨区运输。内含两颗行星的 364 张区块模板。

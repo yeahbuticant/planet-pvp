@@ -1,0 +1,33 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+local.properties
+planet-data/
+
+# Compiled output and IDE files
+/bin/
+*.class
+.vscode/
+.classpath
+.project
+.settings/
+
+# Local settings, host data and logs
+.env
+.env.*
+!.env.example
+host.properties
+*.log
+/libs/desktop.jar
+
+# Private keys and keystores
+*.pem
+*.key
+*.p12
+*.jks
+
+# OS metadata
+.DS_Store
+Thumbs.db
