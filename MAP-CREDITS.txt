@@ -1,0 +1,104 @@
+Mindustry 160.8 campaign maps adapted for Planet PvP
+
+Original author fields are reproduced from the official game, including
+in-game color codes. Five maps do not list an author. The source map
+paths below are relative to core/assets/ in the Mindustry source tree.
+The map description for cruxscape also credits Stormrider and records
+KOLM's statement that Stormrider transferred copyright to KOLM.
+
+Sector	Original map	Author
+erekir-10	maps/erekir/onset.msav	Epowerj
+erekir-12	maps/erekir/origin.msav	Mechanical fishe
+erekir-14	maps/erekir/atlas.msav	Epowerj
+erekir-18	maps/erekir/stronghold.msav	Epowerj
+erekir-19	maps/erekir/split.msav	Epowerj
+erekir-25	maps/erekir/marsh.msav	Epowerj
+erekir-29	maps/erekir/basin.msav	Epowerj
+erekir-3	maps/erekir/crevice.msav	Epowerj
+erekir-30	maps/erekir/peaks.msav	Epowerj
+erekir-36	maps/erekir/intersect.msav	Epowerj
+erekir-37	maps/erekir/crossroads.msav	Epowerj
+erekir-39	maps/erekir/ravine.msav	Bepis
+erekir-41	maps/erekir/lake.msav	Epowerj
+erekir-43	maps/erekir/caldera-erekir.msav	hhh i 17
+erekir-5	maps/erekir/karst.msav	Mechanical fishe
+erekir-58	maps/erekir/siege.msav	hhh i 17
+erekir-88	maps/erekir/aegis.msav	Epowerj
+serpulo-0	maps/serpulo/hidden/0.msav	[#2E8E05]iq[lime]tik[green]123[white]
+serpulo-111	maps/serpulo/hidden/111.msav	enwyz
+serpulo-116	maps/serpulo/hidden/116.msav	Jamespire
+serpulo-127	maps/serpulo/hidden/127.msav	Playfree_
+serpulo-13	maps/serpulo/hidden/13.msav	Chocomint
+serpulo-133	maps/serpulo/hidden/133.msav	[#f7f2df]w[#d4c4ab]p[#b89f79]x
+serpulo-142	maps/serpulo/overgrowth.msav	Skeledragon
+serpulo-143	maps/serpulo/mycelialBastion.msav	Skeledragon
+serpulo-145	maps/serpulo/taintedWoods.msav	Stormrider
+serpulo-16	maps/serpulo/hidden/16.msav	Namero
+serpulo-161	maps/serpulo/hidden/161.msav	Hengryton Luck
+serpulo-162	maps/serpulo/hidden/162.msav	Bravo Tizmo
+serpulo-164	maps/serpulo/coastline.msav	Stormrider
+serpulo-165	maps/serpulo/navalFortress.msav	Anuke (Remake by blackberry2093)
+serpulo-166	maps/serpulo/weatheredChannels.msav	Skeledragon
+serpulo-169	maps/serpulo/testingGrounds.msav	(0_0||)
+serpulo-170	maps/serpulo/groundZero.msav	(no author listed)
+serpulo-173	maps/serpulo/sunkenPier.msav	Stormride_R
+serpulo-176	maps/serpulo/hidden/176.msav	[#f7f2df]w[#d4c4ab]p[#b89f79]x
+serpulo-180	maps/serpulo/hidden/180.msav	Locla
+serpulo-185	maps/serpulo/hidden/185.msav	Quad
+serpulo-19	maps/serpulo/hidden/19.msav	Hengryton Luck
+serpulo-191	maps/serpulo/hidden/191.msav	tinport
+serpulo-192	maps/serpulo/hidden/192.msav	Skeledragon
+serpulo-197	maps/serpulo/hidden/197.msav	Hengryton Luck
+serpulo-20	maps/serpulo/hidden/20.msav	HCl
+serpulo-200	maps/serpulo/hidden/200.msav	Axye
+serpulo-202	maps/serpulo/hidden/202.msav	D&X
+serpulo-204	maps/serpulo/littoralShipyard.msav	[cyan]Co[blue]mi[white] and [red]sA[brown]nekus
+serpulo-207	maps/serpulo/hidden/207.msav	Air
+serpulo-213	maps/serpulo/extractionOutpost.msav	wpx + CD
+serpulo-214	maps/serpulo/perilousHarbor.msav	Inkognito
+serpulo-217	maps/serpulo/planetaryTerminal.msav	Skeledragon
+serpulo-219	maps/serpulo/crateredBattleground.msav	(no author listed)
+serpulo-221	maps/serpulo/fungalPass.msav	(no author listed)
+serpulo-223	maps/serpulo/stainedMountains.msav	Twcash
+serpulo-225	maps/serpulo/hidden/225.msav	SummitBadeline
+serpulo-228	maps/serpulo/nuclearComplex.msav	(no author listed)
+serpulo-23	maps/serpulo/biomassFacility.msav	Anuke
+serpulo-230	maps/serpulo/hidden/230.msav	Jamespire
+serpulo-24	maps/serpulo/hidden/24.msav	Stormrider
+serpulo-240	maps/serpulo/hidden/240.msav	hhh i 17
+serpulo-242	maps/serpulo/hidden/242.msav	Bumm, sAnekus, Grushashusha, ....
+serpulo-243	maps/serpulo/hidden/243.msav	Jamespire, Twcash, Nakiri
+serpulo-244	maps/serpulo/hidden/244.msav	Chocomint
+serpulo-245	maps/serpulo/hidden/245.msav	[#eeaae0]QE⛌Gru[#e689d4]sha⛌QE
+serpulo-246	maps/serpulo/hidden/246.msav	enwyz
+serpulo-247	maps/serpulo/hidden/247.msav	Locla
+serpulo-248	maps/serpulo/hidden/248.msav	[#2E8E05]iq[lime]tik[green]123[white]
+serpulo-254	maps/serpulo/hidden/254.msav	[#f7f2df]w[#d4c4ab]p[#b89f79]x
+serpulo-259	maps/serpulo/hidden/259.msav	[#6e46b3]Tin[#de6523]port
+serpulo-263	maps/serpulo/hidden/263.msav	Locla
+serpulo-264	maps/serpulo/geothermalStronghold.msav	Skeledragon
+serpulo-265	maps/serpulo/hidden/265.msav	Dem0
+serpulo-266	maps/serpulo/impact0078.msav	Dexapnow
+serpulo-27	maps/serpulo/hidden/27.msav	(0_0||)
+serpulo-271	maps/serpulo/desolateRift.msav	(no author listed)
+serpulo-30	maps/serpulo/hidden/30.msav	Air
+serpulo-41	maps/serpulo/ruinousShores.msav	Stormrider (Original by Twcash)
+serpulo-47	maps/serpulo/hidden/47.msav	tinport
+serpulo-54	maps/serpulo/cruxscape.msav	Stormrider & KOLM
+serpulo-55	maps/serpulo/hidden/55.msav	[red]Amomogus[yellow]391
+serpulo-6	maps/serpulo/hidden/6.msav	Locla
+serpulo-64	maps/serpulo/frozenForest.msav	Elixias
+serpulo-65	maps/serpulo/facility32m.msav	Stormride_R
+serpulo-66	maps/serpulo/hidden/66.msav	Quad
+serpulo-67	maps/serpulo/hidden/67.msav	-RosaliaGream-
+serpulo-69	maps/serpulo/hidden/69.msav	wpx and Oct
+serpulo-75	maps/serpulo/atolls.msav	Stormrider
+serpulo-76	maps/serpulo/hidden/76.msav	Tyrant-classZzz...      wpx    mingyue（> <）
+serpulo-85	maps/serpulo/infestedCanyons.msav	Skeledragon
+serpulo-86	maps/serpulo/frontier.msav	Stormride_R
+serpulo-92	maps/serpulo/hidden/92.msav	Locla
+serpulo-94	maps/serpulo/hidden/94.msav	Wine_ijae
+serpulo-95	maps/serpulo/fallenVessel.msav	Nahan, wpx, Stormride_R
+serpulo-97	maps/serpulo/windsweptIslands.msav	Anuke,Stormride_R
+serpulo-98	maps/serpulo/saltFlats.msav	Dexapnow & Anuke
+serpulo-99	maps/serpulo/tarFields.msav	Dexapnow & Anuke

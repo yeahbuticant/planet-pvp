@@ -89,6 +89,8 @@ processResources {
 
 jar {
     archiveFileName = 'planet-pvp.jar'
+    from(files('LICENSE', 'NOTICE.txt', 'MAP-CREDITS.txt')) { into 'META-INF' }
+    from('LICENSES') { into 'META-INF/LICENSES' }
 }
 
 def smokeProfile = layout.buildDirectory.dir('smoke')

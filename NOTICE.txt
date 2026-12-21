@@ -1,0 +1,29 @@
+Planet PvP | Sources and modifications
+
+This unofficial desktop mod for Mindustry 160.8 does not include the
+game executable. See LICENSE for the scope of the MIT and GPLv3 terms.
+
+Mindustry by Anuken and contributors
+https://github.com/Anuken/Mindustry/tree/v160.8
+GNU General Public License, version 3. See LICENSES/GPL-3.0.txt.
+Mindustry and the adaptations of its covered maps are distributed under
+GPLv3, without any warranty. Original map credits are in MAP-CREDITS.txt.
+The upstream license text is reproduced unchanged.
+
+Map changes in the Planet PvP distribution dated 2026-12-21
+PlanetBaker loads 364 sectors from Serpulo and Erekir, including 95
+presets. It removes Crux and Malis structures and enemy spawn overlays,
+suppresses waves, prepares four landing sites, fills unsuitable terrain
+at those sites, and writes the resulting templates and landing metadata.
+The original preset maps are under core/assets/maps in the upstream tree.
+
+Corresponding source
+https://github.com/yeahbuticant/planet-pvp/releases
+Select the release matching the version in mod.hjson and download its
+source archive. Each source tag uses the format v<version>, for example
+https://github.com/yeahbuticant/planet-pvp/tree/v0.7.0
+
+See README.md, build.gradle, src/maps/java/planetpvp/host/PlanetBaker.java
+and src/main/resources/ppvp/sectors.tsv. Use JDK 17 and set MINDUSTRY_JAR
+to the official 160.8 desktop.jar. Run gradlew.bat build. The optional
+preparePlanets task regenerates the templates from the original maps.

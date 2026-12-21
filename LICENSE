@@ -1,0 +1,22 @@
+Planet PvP licensing
+
+Original code
+Copyright (c) 2026 yeahbuticant
+
+The independently licensable original code written for Planet PvP is
+available under the MIT License. See LICENSES/MIT.txt. Keep that copyright
+and permission notice when copying or redistributing substantial portions
+of that code. This grant does not extend to third-party material.
+
+Combined distribution
+The combined Planet PvP mod, including the adapted Mindustry campaign
+material, is distributed as a whole under the GNU General Public License,
+version 3 (GPL-3.0-only). See LICENSES/GPL-3.0.txt. The MIT grant remains
+available for the independently licensable original code.
+
+Mindustry and its contributors retain their rights in the original game
+and maps. See NOTICE.txt and MAP-CREDITS.txt for sources and changes.
+Third-party build tools retain their own terms. The Gradle wrapper is
+distributed separately from the mod JAR under the Apache License 2.0.
+
+This software is provided without warranty to the extent permitted by law.

@@ -102,3 +102,9 @@
 | `.\gradlew.bat transportTest` | 本机模拟 UDP 转发，验证大包回退、中途断网、重新启用和连接清理 |
 
 `PlanetHost` 负责阵营配置、权限校验、进程与端口管理。`SectorWorker` 在独立 JVM 运行一套 Mindustry 世界。`SectorBrowser` 负责客户端加入与切图。`SectorMap` 通过原版 PlanetRenderer 绘制阵营星图，`ResearchDialog` 继承原版科技树对话框。测试位于 `src/smoke` 和 `src/maps`，不会打入发行包。
+
+## 许可与地图来源
+
+可独立授权的原创代码采用 [MIT 许可证](LICENSES/MIT.txt)。复制或分发这些代码的全部或实质部分时，请保留版权和许可声明。包含改编地图的模组整体按 [GNU GPL 第 3 版](LICENSES/GPL-3.0.txt) 分发。具体范围见 [LICENSE](LICENSE)。
+
+本项目是非官方模组。364 张区块模板由 Mindustry 160.8 导出，其中 95 张使用预设地图。原作者署名见[地图名单](MAP-CREDITS.txt)，改动和上游来源见[来源说明](NOTICE.txt)。每个发行版的源码可从对应版本的 GitHub Release 下载。
