@@ -1,4 +1,4 @@
-#观前须知，以下内容是ChatGpt编写的详细的readme，这是个VibeCoding项目，兼容性等于滚木
+观前须知，以下内容是ChatGpt编写的详细的readme，这是个VibeCoding项目，兼容性等于滚木
 
 # 行星 PvP · 0.7.0
 
